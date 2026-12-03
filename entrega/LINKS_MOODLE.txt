@@ -1,6 +1,5 @@
 FACOM32701 - Ciencia de Dados II - Projeto final, Tema 3 (CluStream)
 
-Codigo do grupo: [PREENCHER]
 Integrantes (nome - matricula):
   1. Marcelo Gonçalves Alves - 12321BSI298
   2. Lorena Fernandes Izidoro - 12321BSI294

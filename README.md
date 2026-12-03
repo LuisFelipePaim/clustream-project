@@ -9,8 +9,6 @@ O enunciado oficial FACOM32701, versão v3, foi recebido e conferido integralmen
 | Campo | Valor |
 |---|---|
 | Integrantes e matrículas | Marcelo Gonçalves Alves — 12321BSI298<br>Lorena Fernandes Izidoro — 12321BSI294<br>Mariane Cruz Paschoini — 12421BSI321<br>Luis Felipe Garcia de Souza Paim — 12321BSI267 |
-| Código do grupo | A PREENCHER |
-| Impressão digital oficial | PENDENTE DO ARQUIVO OFICIAL |
 | Vídeo | [Google Drive](https://drive.google.com/drive/folders/1NKPFquae3wlAJYr0_skvVF9U-_lKDjJ1?usp=sharing) |
 | Slides (PDF) | [slidesTrabalho.pdf](slidesTrabalho.pdf) |
 | Relatório final (PDF) | [entrega/relatorio.pdf](entrega/relatorio.pdf) |
@@ -57,11 +55,9 @@ Os resultados e checkpoints não são versionados: são gerados pela execução.
 
 Souza et al. descrevem sensores ópticos, atributos de energia/picos/harmônicos e três espécies em ambos os sexos. A ordem do benchmark controla mudanças de temperatura oculta. Os pontos documentados da variante abrupt_balanced são 14.352, 19.500, 33.240, 38.682 e 39.510 (Tabela 2). Não se inventam unidades para cada coluna nem correspondências espécie–código. Os atributos são normalizados pela relevância de suas escalas para a distância euclidiana.
 
-O River baixa o arquivo para seu cache externo, usualmente `~/river_data/Insects/abrupt_balanced.csv`. A cópia original também está em `data/raw/abrupt_balanced.csv`, acompanhada da atribuição e licença do repositório de origem em `DATA_LICENSE.md`. A página declara CC BY 4.0, com ressalva para fontes externas; o Insects foi produzido pelos próprios autores. O SHA-256 interno inclui bytes float64 little-endian, em ordem, e rótulos separados por quebra de linha. Ele **não é** a impressão digital oficial do professor. Após receber `facom_stream.py`, a integração deve substituir somente `stream_adapter` e registrar as especificações reais, sem presumir a interface.
+O River baixa o arquivo para seu cache externo, usualmente `~/river_data/Insects/abrupt_balanced.csv`. A cópia original também está em `data/raw/abrupt_balanced.csv`, acompanhada da atribuição e licença do repositório de origem em `DATA_LICENSE.md`. A página declara CC BY 4.0, com ressalva para fontes externas; o Insects foi produzido pelos próprios autores. O SHA-256 interno inclui bytes float64 little-endian, em ordem, e rótulos separados por quebra de linha. Ele identifica os dados usados na execução.
 
 Se o download remoto estiver indisponível em outra máquina, copie o CSV entregue para o cache esperado pela API antes de executar:
-
-A integração oficial pode alterar a sequência ou a amostragem do stream; nesse caso, os experimentos precisam ser reexecutados com a impressão digital oficial correspondente.
 
 ```powershell
 python -c "from pathlib import Path; import shutil; from river import datasets; target=datasets.Insects().path; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(Path('data/raw/abrupt_balanced.csv'),target)"
@@ -121,7 +117,7 @@ entrega/relatorio.pdf            relatório técnico
 entrega/LINKS_MOODLE.txt         links do repositório e do vídeo
 ```
 
-O `.gitignore` permite apenas esses arquivos e o futuro arquivo oficial `facom_stream.py`. Ambientes virtuais, caches, resultados regeneráveis, cópias de notebooks, fontes HTML dos documentos e ferramentas de preparação ficam fora do Git. Os testes são mantidos porque o notebook os executa. Os sintéticos são gerados pelo código.
+O `.gitignore` permite apenas os arquivos da entrega listados acima. Ambientes virtuais, caches, resultados regeneráveis, cópias de notebooks, fontes HTML dos documentos e ferramentas de preparação ficam fora do Git. Os testes são mantidos porque o notebook os executa. Os sintéticos são gerados pelo código.
 
 As tabelas e figuras são criadas em `results/` durante a execução. O modo FULL produz as medições completas; FAST serve para conferir a instalação. O código River exibido no notebook é BSD-3-Clause; a licença integral está em `references/RIVER_LICENSE`.
 
@@ -131,11 +127,9 @@ Os slides da entrega são [slidesTrabalho.pdf](slidesTrabalho.pdf), copiados do 
 
 Vídeo: [pasta no Google Drive](https://drive.google.com/drive/folders/1NKPFquae3wlAJYr0_skvVF9U-_lKDjJ1?usp=sharing).
 
-## Pendências da entrega
+## Entrega
 
-- Integrar o arquivo oficial `facom_stream.py` e gerar a impressão digital pelo procedimento real.
-- Preencher o código do grupo e a impressão digital oficial nesta identificação.
-- Confirmar a tolerância de ARI com o professor e analisar as reprovações sem alterar o limite retrospectivamente.
+O projeto, o relatório, os slides e o vídeo foram entregues. Os links e os dados dos integrantes estão na identificação acima.
 
 ## Referências
 

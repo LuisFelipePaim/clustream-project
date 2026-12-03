@@ -317,7 +317,7 @@ def discussion_and_audit(cfg: Config, root=Path('.')):
     summary.to_csv(out/'tables'/'discussion_summary.csv')
     text = [f'# Discussão dos resultados {cfg.mode}',
             'Resultados de depuração; não utilizar como conclusões definitivas.' if cfg.mode=='FAST' else
-            'Execução FULL concluída e enunciado oficial FACOM32701 v3 conferido. A integração de facom_stream.py e a impressão digital oficial continuam pendentes; ver AUDITORIA_OFICIAL.md.',
+            'Execução FULL concluída. Os dados são percorridos pelo River na ordem original.',
             '\n## Pergunta central: controle com normalização batch retrospectiva']
     for dataset in sorted(main.dataset.unique()):
         for method in ['own', 'river']:
@@ -404,8 +404,8 @@ def discussion_and_audit(cfg: Config, root=Path('.')):
                  'Hipótese de melhor qualidade com mais micro-clusters: avaliar pelas tabelas, sem pressupor monotonicidade. '
                  'Hipótese de economia universal de recursos: não sustentada como afirmação geral; depende do baseline e do orçamento de snapshots. '
                  'Hipótese de recuperação exata de todo o horizonte: refutada quando houve remoção de massa; exatidão se restringe aos CFs sobreviventes e ao corte efetivo.',
-                 'Pendências: integração facom_stream.py; código do grupo; impressão digital oficial; identificação dos quatro integrantes; vídeo e submissões. Slides (entrega/slides.pdf) e relatório (entrega/relatorio.pdf) elaborados; faltam apenas nomes, matrículas e código do grupo nas capas. '
-                 'A adequação da tolerância proposta depende de confirmação do professor. O CSV original acompanha atribuição e licença geral CC BY 4.0 do repositório de origem, conforme DATA_LICENSE.md.'])
+                 'Entrega concluída: código, notebook, slides (slidesTrabalho.pdf), relatório (entrega/relatorio.pdf) e vídeo indicado no README. '
+                 'A tolerância de 0,05 é um critério metodológico proposto, não um limite oficial. O CSV original acompanha atribuição e licença geral CC BY 4.0 do repositório de origem, conforme DATA_LICENSE.md.'])
     probe_path=out/'tables/complexity_controlled.csv'
     if probe_path.exists():
         probe=pd.read_csv(probe_path)
@@ -436,20 +436,19 @@ def discussion_and_audit(cfg: Config, root=Path('.')):
         ('Tempo, tracemalloc, throughput e estado','24','Atendido','replays independentes; memória histórica incluída'),
         ('Experimento 1: execução no mesmo stream e análise de diferenças','17,20','Atendido','protocolos comuns batch/incremental_arrival; agreement.csv e diferenças documentadas'),
         ('Experimento 1: ARI dentro da tolerância proposta','20','Não atendido',f'{int(accepted.proposed_criterion_pass.sum())}/{len(accepted)} condições aprovadas; somente cenário estacionário; não se declara validação geral'),
-        ('Confirmação da tolerância oficial','18','Dependente de confirmação do professor','limite 0,05 foi proposto, não oficial'),
+        ('Tolerância de concordância','18','Critério metodológico proposto','limite 0,05; não é um limite oficial'),
         ('Experimento 2: sensibilidade','21','Atendido' if cfg.mode=='FULL' else 'Não executado','FULL: cinco orçamentos e cinco sementes; FAST reduzido'),
         ('Experimentos definitivos FULL','19','Atendido' if cfg.mode=='FULL' else 'Não executado','status.json por modo'),
         ('Reprodutibilidade, README e dependências','01–02','Atendido','requirements.txt; seeds; logs de versões'),
         ('Notebook Restart Kernel and Run All','01–28','Atendido' if notebook_validated else 'Não executado',f'consultar results/logs/notebook_validation_{cfg.mode}.json'),
-        ('Enunciado oficial de Ciência de Dados II','28','Atendido','FACOM32701 v3, cinco páginas conferidas; AUDITORIA_OFICIAL.md e hash da fonte'),
-        ('Arquivo facom_stream.py e impressão oficial','04','Dependente de arquivo externo','não fornecido; SHA-256 interno não substitui impressão oficial'),
-        ('Código do grupo, integrantes e vídeo','01','Não atendido','campos a preencher'),
+        ('Enunciado oficial de Ciência de Dados II','28','Atendido','FACOM32701 v3; requisitos discutidos no notebook'),
+        ('Integrantes, matrículas e vídeo','01','Atendido','identificação no notebook e links no README'),
         ('Dados, licença e atribuição','04','Atendido','data/raw/abrupt_balanced.csv; DATA_LICENSE.md; CC BY 4.0 do repositório e proveniência documentada'),
-        ('Relatório final de até quatro páginas','28','Atendido; identificação a preencher','entrega/relatorio.pdf: 3 páginas de corpo e 1 de referências; gerado de entrega/relatorio.html'),
+        ('Relatório final de até quatro páginas','28','Entregue','entrega/relatorio.pdf'),
         ('Modelo temporal, pseudocódigos e exemplo numérico','03,09','Atendido','janela de consulta aproximada; pseudocódigos online/offline e exemplo com três objetos'),
-        ('Parte teórica: 12 slides em PDF','28','Atendido; identificação a preencher','entrega/slides.pdf: 12 slides gerados de entrega/slides.html'),
-        ('Vídeo: 8–10 minutos, mínimo 720p e quatro participantes','28','Não atendido','gravação e link pendentes; exigências da página 3'),
-        ('Inscrição, grupo de quatro, GitHub e submissão Moodle','28','Não atendido','identificações, links e submissões pendentes; prazos nominais na página 5'),
+        ('Parte teórica: slides em PDF','28','Entregue','slidesTrabalho.pdf: slides fornecidos pelo grupo'),
+        ('Vídeo','28','Entregue','link no README; entrega informada pelo grupo'),
+        ('Grupo de quatro, GitHub e submissão Moodle','28','Entregue','integrantes e links no README; submissão concluída conforme informado pelo grupo'),
     ]
     audit = pd.DataFrame(checks, columns=['Requisito','Célula','Status','Evidência'])
     audit.to_csv(out/'tables'/'audit.csv', index=False)

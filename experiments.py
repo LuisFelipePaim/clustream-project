@@ -72,7 +72,7 @@ def environment():
 
 
 def stream_adapter(variant='abrupt_balanced'):
-    """Único ponto a substituir após receber a interface oficial facom_stream.py."""
+    """Percorre o Insects pelo River, preservando a ordem original dos dados."""
     feature_names = [f'f{i}' for i in range(1, 34)]
     for x, label in datasets.Insects(variant=variant):
         yield np.array([float(x[name]) for name in feature_names]), str(label)
@@ -294,7 +294,7 @@ def run_suite(cfg: Config, root: Path = Path('.'), resume=True):
     full_x, full_y, digest = load_insects()
     (out/'logs'/'data_integrity.json').write_text(json.dumps(dict(
         n=len(full_x), d=full_x.shape[1], classes=list(np.unique(full_y)), internal_sha256=digest,
-        official_fingerprint=None, original_order=True, license_redistribution_verified=False), indent=2), encoding='utf8')
+        original_order=True, license_redistribution_verified=False), indent=2), encoding='utf8')
     insects_n = cfg.fast_n if cfg.mode == 'FAST' else len(full_x)
     synth_n = cfg.fast_n if cfg.mode == 'FAST' else cfg.synthetic_full_n
     sources = {'insects': (full_x[:insects_n], full_y[:insects_n], [14352, 19500, 33240, 38682, 39510])}

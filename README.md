@@ -2,7 +2,7 @@
 
 Implementação própria em Python e NumPy, validação contra River 0.27.0 e comparação com KMeans sklearn por janelas. O projeto pergunta quanto de qualidade, tempo e memória muda ao substituir processamento batch por resumos incrementais. Não pressupõe que streaming vencerá um baseline de janela limitada.
 
-O enunciado oficial FACOM32701, versão v3, foi recebido e conferido integralmente em 02/12/2026. A matriz por página está em [AUDITORIA_OFICIAL.md](AUDITORIA_OFICIAL.md). O tema, os dados e o protocolo prático são compatíveis com o documento; a concordância com River não atingiu o critério proposto nas condições não estacionárias. Ainda faltam `facom_stream.py`, código do grupo e impressão digital oficial. O PDF exige esse arquivo, mas não fornece sua interface nem o procedimento de impressão digital; essas informações não foram inventadas.
+O enunciado oficial FACOM32701, versão v3, foi recebido e conferido integralmente em 02/12/2026. A matriz por página está em [AUDITORIA_OFICIAL.md](AUDITORIA_OFICIAL.md). O tema, os dados e o protocolo prático são compatíveis com o documento; a concordância com River não atingiu o critério proposto nas condições não estacionárias. 
 
 ## Identificação a preencher
 

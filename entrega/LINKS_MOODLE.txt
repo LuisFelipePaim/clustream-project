@@ -1,0 +1,13 @@
+FACOM32701 - Ciencia de Dados II - Projeto final, Tema 3 (CluStream)
+
+Codigo do grupo: [PREENCHER]
+Integrantes (nome - matricula):
+  1. Marcelo Gonçalves Alves - 12321BSI298
+  2. Lorena Fernandes Izidoro - 12321BSI294
+  3. Mariane Cruz Paschoini - 12421BSI321
+  4. Luis Felipe Garcia de Souza Paim - 12321BSI267
+
+Repositorio GitHub: [PREENCHER]
+Video (YouTube ou Google Drive, 8 a 10 min, 720p ou mais, quatro integrantes com camera e fala): [PREENCHER]
+
+Arquivos enviados no Moodle junto com este: slides.pdf e relatorio.pdf

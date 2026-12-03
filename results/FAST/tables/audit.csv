@@ -1,0 +1,28 @@
+Requisito,Célula,Status,Evidência
+Insects e sintéticos,04–06,Atendido,data_integrity.json; drift_events.json
+Valores faltantes e estatísticas,05,Atendido,results/EDA/tables/quality.csv; descriptive.csv
+Ordem de chegada e rótulos externos,04,Atendido,stream_adapter; sem embaralhamento
+Normalização incremental e StandardScaler batch,"07–08,23",Atendido,três políticas; affine testada
+"EDA, dispersão, PCA e distância euclidiana","03,05–06",Atendido,results/EDA/figures
+CluStream próprio; learn_one/predict_one,09–13,Atendido,clustream.py; testes unitários
+"CF temporal, aditividade e micro/macro-clusters",09–13,Atendido,testes e exemplo manual
+Janela piramidal e snapshots,11,Atendido,Tabela 1 original reproduzida em teste
+Subtração por identidade e horizontes,"12,22",Parcialmente atendido,massa removida não recuperável; horizons.csv registra erro de corte
+"ARI, pureza, silhueta, SSE e razão",15–16,Atendido,windows.csv; silhueta amostral e SSE por partição
+"Tempo, tracemalloc, throughput e estado",24,Atendido,replays independentes; memória histórica incluída
+Experimento 1: execução no mesmo stream e análise de diferenças,"17,20",Atendido,protocolos comuns batch/incremental_arrival; agreement.csv e diferenças documentadas
+Experimento 1: ARI dentro da tolerância proposta,20,Não atendido,2/8 condições aprovadas; somente cenário estacionário; não se declara validação geral
+Confirmação da tolerância oficial,18,Dependente de confirmação do professor,"limite 0,05 foi proposto, não oficial"
+Experimento 2: sensibilidade,21,Não executado,FULL: cinco orçamentos e cinco sementes; FAST reduzido
+Experimentos definitivos FULL,19,Não executado,status.json por modo
+"Reprodutibilidade, README e dependências",01–02,Atendido,requirements.txt; seeds; logs de versões
+Notebook Restart Kernel and Run All,01–28,Atendido,consultar results/logs/notebook_validation_FAST.json
+Enunciado oficial de Ciência de Dados II,28,Atendido,"FACOM32701 v3, cinco páginas conferidas; AUDITORIA_OFICIAL.md e hash da fonte"
+Arquivo facom_stream.py e impressão oficial,04,Dependente de arquivo externo,não fornecido; SHA-256 interno não substitui impressão oficial
+"Código do grupo, integrantes e vídeo",01,Não atendido,campos a preencher
+"Dados, licença e atribuição",04,Atendido,data/raw/abrupt_balanced.csv; DATA_LICENSE.md; CC BY 4.0 do repositório e proveniência documentada
+Relatório final de até quatro páginas,28,Atendido; identificação a preencher,entrega/relatorio.pdf: 3 páginas de corpo e 1 de referências; gerado de entrega/relatorio.html
+"Modelo temporal, pseudocódigos e exemplo numérico","03,09",Atendido,janela de consulta aproximada; pseudocódigos online/offline e exemplo com três objetos
+Parte teórica: 12 slides em PDF,28,Atendido; identificação a preencher,entrega/slides.pdf: 12 slides gerados de entrega/slides.html
+"Vídeo: 8–10 minutos, mínimo 720p e quatro participantes",28,Não atendido,gravação e link pendentes; exigências da página 3
+"Inscrição, grupo de quatro, GitHub e submissão Moodle",28,Não atendido,"identificações, links e submissões pendentes; prazos nominais na página 5"

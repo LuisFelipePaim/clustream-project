@@ -1,0 +1,8 @@
+{
+  "kernel_name": "clustream",
+  "display_name": "CluStream",
+  "python_relative_path": ".venv/Scripts/python.exe",
+  "project_imports_verified": true,
+  "numpy_version": "2.4.4",
+  "notebook_outputs_preserved": true
+}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/raw/abrupt_balanced.csv
+!data/processed/.gitkeep
+results/*/cache/
+references/*.pdf
+references/*.txt
+results/logs/*contact_sheet*
+results/logs/pdf_received_*
+*.zip
+.env

@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "mode": "FULL",
+  "rows": 5790,
+  "configurations": 260,
+  "checks": [
+    "uniqueness",
+    "micro_budget",
+    "counter_conservation",
+    "stream_lengths",
+    "throughput",
+    "metric_ranges",
+    "baseline_sse_ratio",
+    "budgets",
+    "seeds"
+  ],
+  "agreement_passed": 10,
+  "agreement_total": 40
+}

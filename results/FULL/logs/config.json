@@ -1,0 +1,34 @@
+{
+  "mode": "FULL",
+  "seed": 42,
+  "k_insects": 6,
+  "m": 50,
+  "m_values": [
+    10,
+    20,
+    50,
+    100,
+    200
+  ],
+  "window": 1000,
+  "n_runs": 5,
+  "variant": "abrupt_balanced",
+  "radius_factor": 2.0,
+  "obsolete_window": 1000,
+  "relevance_m": 50,
+  "initialization_buffer": 0,
+  "macro_gap": 1000,
+  "snapshot_interval": 100,
+  "pyramid_alpha": 2,
+  "pyramid_l": 2,
+  "horizons": [
+    1000,
+    5000,
+    10000
+  ],
+  "silhouette_sample": 250,
+  "synthetic_full_n": 6000,
+  "fast_n": 3000,
+  "ari_tolerance": 0.05,
+  "acceptance_fraction": 0.9
+}

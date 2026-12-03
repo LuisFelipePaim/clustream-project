@@ -1,9 +1,0 @@
-dataset,policy,seed,fraction_within_tolerance,mean_partition_ari,max_external_gap,proposed_criterion_pass
-abrupt,batch,42,0.3333333333333333,0.8511366151148682,0.07847836011175546,False
-abrupt,incremental_arrival,42,0.3333333333333333,0.8456074672212552,0.06534393197687374,False
-incremental,batch,42,0.3333333333333333,0.8470686082490669,0.0935818290038064,False
-incremental,incremental_arrival,42,0.6666666666666666,0.748702811379005,0.4706494553206623,False
-insects,batch,42,0.0,0.2881713041538782,0.19837409675179424,False
-insects,incremental_arrival,42,0.3333333333333333,0.21082857780064823,0.32807304564073403,False
-stationary,batch,42,1.0,1.0,0.0,True
-stationary,incremental_arrival,42,1.0,1.0,0.0,True

@@ -7,7 +7,7 @@ Integrantes (nome - matricula):
   3. Mariane Cruz Paschoini - 12421BSI321
   4. Luis Felipe Garcia de Souza Paim - 12321BSI267
 
-Repositorio GitHub: [PREENCHER]
-Video (YouTube ou Google Drive, 8 a 10 min, 720p ou mais, quatro integrantes com camera e fala): [PREENCHER]
+Repositorio GitHub: https://github.com/LuisFelipePaim/clustream-project
+Video (Google Drive): https://drive.google.com/drive/folders/1NKPFquae3wlAJYr0_skvVF9U-_lKDjJ1?usp=sharing
 
-Arquivos enviados no Moodle junto com este: slides.pdf e relatorio.pdf
+Arquivos enviados no Moodle junto com este: slidesTrabalho.pdf e relatorio.pdf

@@ -2,18 +2,18 @@
 
 Implementação própria em Python e NumPy, validação contra River 0.27.0 e comparação com KMeans sklearn por janelas. O projeto pergunta quanto de qualidade, tempo e memória muda ao substituir processamento batch por resumos incrementais. Não pressupõe que streaming vencerá um baseline de janela limitada.
 
-O enunciado oficial FACOM32701, versão v3, foi recebido e conferido integralmente em 02/12/2026. A matriz por página está em [AUDITORIA_OFICIAL.md](AUDITORIA_OFICIAL.md). O tema, os dados e o protocolo prático são compatíveis com o documento; a concordância com River não atingiu o critério proposto nas condições não estacionárias. 
+O enunciado oficial FACOM32701, versão v3, foi recebido e conferido integralmente em 02/12/2026. O tema, os dados e o protocolo prático são compatíveis com o documento; a concordância com River não atingiu o critério proposto nas condições não estacionárias.
 
-## Identificação a preencher
+## Identificação
 
 | Campo | Valor |
 |---|---|
 | Integrantes e matrículas | Marcelo Gonçalves Alves — 12321BSI298<br>Lorena Fernandes Izidoro — 12321BSI294<br>Mariane Cruz Paschoini — 12421BSI321<br>Luis Felipe Garcia de Souza Paim — 12321BSI267 |
 | Código do grupo | A PREENCHER |
 | Impressão digital oficial | PENDENTE DO ARQUIVO OFICIAL |
-| Vídeo | A PREENCHER |
-| Slides (PDF) | [entrega/slides.pdf](entrega/slides.pdf): preencher a capa em `entrega/slides.html` e regenerar |
-| Relatório final (PDF) | [entrega/relatorio.pdf](entrega/relatorio.pdf): preencher o cabeçalho em `entrega/relatorio.html` e regenerar |
+| Vídeo | [Google Drive](https://drive.google.com/drive/folders/1NKPFquae3wlAJYr0_skvVF9U-_lKDjJ1?usp=sharing) |
+| Slides (PDF) | [slidesTrabalho.pdf](slidesTrabalho.pdf) |
+| Relatório final (PDF) | [entrega/relatorio.pdf](entrega/relatorio.pdf) |
 
 ## Instalação
 
@@ -29,7 +29,7 @@ python -m venv .venv
 
 No Jupyter, selecione o kernel CluStream. Para os comandos abaixo, use o Python desse ambiente. As versões das bibliotecas efetivamente usadas estão fixadas em `requirements.txt`; JupyterLab é apenas uma interface opcional. Os resultados registram ambiente, versões, CPU, RAM, configuração e assinatura real do River.
 
-`pyarrow==26.0.0` também é necessário para ler os checkpoints entregues: o pandas 3 usou esse backend de strings no ambiente que os gerou. Se um ambiente criado anteriormente apresentar `No module named 'pyarrow'` na célula 19, execute `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`, reinicie o kernel e execute o notebook novamente. Não é necessário excluir checkpoints nem repetir os experimentos.
+`pyarrow==26.0.0` também é necessário para ler checkpoints locais: o pandas 3 usou esse backend de strings no ambiente que os gerou. Se um ambiente criado anteriormente apresentar `No module named 'pyarrow'` na célula 19, execute `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`, reinicie o kernel e execute o notebook novamente. Não é necessário excluir checkpoints nem repetir os experimentos.
 
 Se aparecer `ModuleNotFoundError: No module named 'numpy'`, clique no nome do kernel no canto superior direito e escolha **CluStream**. Esse kernel usa o caminho absoluto do Python da `.venv`; um kernel genérico `python3` pode resolver outro Python pelo PATH. Após trocar, reinicie o kernel e execute todas as células. Para conferir o interpretador ativo em uma célula, use `import sys; print(sys.executable)`; o caminho deve terminar em `clustream-project\.venv\Scripts\python.exe`.
 
@@ -39,20 +39,16 @@ Se aparecer `ModuleNotFoundError: No module named 'numpy'`, clique no nome do ke
 python -m unittest discover -s tests -v
 python experiments.py --mode FAST
 python reporting.py --mode FAST
-python validate_notebook.py --mode FAST
 python experiments.py --mode FULL
 python reporting.py --mode FULL
 python benchmark.py --mode FULL
-python validate_notebook.py --mode FULL
 ```
 
-O notebook possui 28 células de código numeradas, cada uma precedida por explicação conceitual e metodológica. Use **Restart Kernel and Run All**. Por padrão ele executa FAST. A primeira célula centraliza todos os hiperparâmetros e aceita a variável `CLUSTREAM_MODE=FULL`. A validação automática usa kernel novo e salva `clustream_full.ipynb` ao executar FULL; o arquivo principal conserva os resultados FAST. O script `build_notebook.py` reconstrói o notebook didático a partir do código canônico e apaga suas saídas anteriores.
-
-O notebook complementar `clustream_full.ipynb` fica com FULL como padrão em seu próprio código. Se estiver usando o ambiente virtual e o kernel registrado na instalação, acrescente `--kernel clustream` aos comandos `validate_notebook.py`. Sem esse argumento, o script usa o kernel Jupyter registrado como `python3`.
+O notebook principal é `clustream.ipynb`. Selecione o kernel **CluStream** e use **Restart Kernel and Run All**. O padrão é FAST. Para reproduzir o protocolo completo, altere o modo para `FULL` na célula de configuração ou defina `CLUSTREAM_MODE=FULL` antes de abrir o notebook.
 
 FAST usa os primeiros 3.000 objetos de cada base, uma semente e orçamentos 10 e 50. FULL preserva os 52.848 objetos do Insects, usa 6.000 objetos por cenário sintético, sementes 42–46 e orçamentos 10, 20, 50, 100 e 200. Os resultados FAST são depuração e não devem fundamentar conclusões definitivas. FULL pode levar dezenas de minutos ou mais, sobretudo pelo replay com tracemalloc do River.
 
-Cada configuração concluída possui checkpoint local em `results/<MODO>/cache/`. O executor retoma apenas se código, configuração, versões e hash interno dos dados coincidirem. Use `--no-resume` para repetir todas as configurações. Pickles são produzidos localmente; não carregue checkpoints de origem desconhecida. `logs/status.json` com `completed=true` indica que o conjunto inteiro daquele modo terminou; a mera existência de CSV parcial não indica conclusão.
+Os resultados e checkpoints não são versionados: são gerados pela execução. Cada configuração concluída possui checkpoint local em `results/<MODO>/cache/`. O executor retoma apenas se código, configuração, versões e hash interno dos dados coincidirem. Use `--no-resume` para repetir todas as configurações. Pickles são produzidos localmente; não carregue checkpoints de origem desconhecida. `logs/status.json` com `completed=true` indica que o conjunto inteiro daquele modo terminou; a mera existência de CSV parcial não indica conclusão.
 
 ## Dados e integridade
 
@@ -105,56 +101,41 @@ Primeiro agregamos janelas dentro de cada semente; depois calculamos média, des
 
 Os campos de bytes de entrada, representação e buffer descrevem payloads lógicos. A representação consistente é um alias da entrada, e janelas podem ser views: não some esses campos como se fossem alocações independentes. A rotina `benchmark.py` varia N, d, m, k e retenção separadamente e registra latências de absorção e fusão; é uma sonda suplementar, não prova experimental de ordem assintótica.
 
-## Arquivos e resultados
+## Arquivos da entrega
 
 ```text
-clustream.ipynb          notebook principal, padrão FAST
-clustream_full.ipynb     criado pela validação FULL quando concluída
-clustream.py            implementação canônica Python/NumPy
-experiments.py          aquisição, métricas e executor
-reporting.py            EDA, figuras, discussão e auditoria
-benchmark.py            sondas controladas de N, d, m, k e retenção
-build_notebook.py        geração do notebook
-validate_notebook.py     execução em kernel novo
-PLANO.md                decisões anteriores aos resultados
-tests/                  testes unitários e matemáticos
-data/raw/               CSV original do Insects com atribuição e licença
-data/processed/         reservado; sintéticos são regenerados pelo código
-results/EDA/            estatísticas e figuras da base completa
-results/FAST/           resultados de depuração
-results/FULL/           resultados completos quando finalizados
-results/logs/           logs de execução/testes e validação do notebook
-entrega/                slides e relatório (HTML-fonte e PDF), figuras e modelo de links do Moodle
+clustream.ipynb                  notebook principal, com modo FAST/FULL
+clustream.py                    implementação Python/NumPy
+experiments.py                  aquisição, métricas e execução
+reporting.py                    EDA, figuras, tabelas e discussão
+benchmark.py                    análise experimental de tempo e memória
+tests/test_clustream.py          testes executados pelo notebook
+tests/test_metrics.py            testes das métricas
+requirements.txt                dependências
+README.md                       identificação e reprodução
+DATA_LICENSE.md                 origem e licença dos dados
+data/raw/abrupt_balanced.csv     base original
+references/RIVER_LICENSE        licença do código River exibido
+slidesTrabalho.pdf              slides fornecidos pelo grupo
+entrega/relatorio.pdf            relatório técnico
+entrega/LINKS_MOODLE.txt         links do repositório e do vídeo
 ```
 
-Os módulos auxiliares evitam duplicar o algoritmo entre notebook, testes e execução de longa duração. O notebook exibe o código canônico e desenvolve a teoria em sequência; não depende de células executadas fora de ordem.
+O `.gitignore` permite apenas esses arquivos e o futuro arquivo oficial `facom_stream.py`. Ambientes virtuais, caches, resultados regeneráveis, cópias de notebooks, fontes HTML dos documentos e ferramentas de preparação ficam fora do Git. Os testes são mantidos porque o notebook os executa. Os sintéticos são gerados pelo código.
 
-O código-fonte River exibido para auditoria e preservado nos logs é BSD-3-Clause, copyright dos desenvolvedores River. A licença integral acompanha o projeto em `references/RIVER_LICENSE`.
+As tabelas e figuras são criadas em `results/` durante a execução. O modo FULL produz as medições completas; FAST serve para conferir a instalação. O código River exibido no notebook é BSD-3-Clause; a licença integral está em `references/RIVER_LICENSE`.
 
-Principais tabelas: `windows.csv` (todas as janelas), `agreement.csv`, `acceptance.csv`, `horizons.csv`, `per_seed.csv`, `summary.csv`, `discussion_summary.csv`, `drift_contrasts.csv`, `audit.csv`. As figuras são exportadas em PNG 300 DPI e PDF vetorial. `results/<MODO>/DISCUSSAO.md` é gerado exclusivamente a partir das medições e serviu de base para o relatório em `entrega/relatorio.pdf`.
+## Documentos e vídeo
 
-## Slides e relatório
+Os slides da entrega são [slidesTrabalho.pdf](slidesTrabalho.pdf), copiados do PDF fornecido pelo grupo na pasta superior. O relatório está em [entrega/relatorio.pdf](entrega/relatorio.pdf).
 
-`entrega/slides.html` (12 slides 16:9) e `entrega/relatorio.html` (A4; 3 páginas de corpo e 1 de referências) são as fontes dos PDFs. As figuras do relatório vêm de `python entrega/make_figures.py`, que só relê `results/FULL/tables`. Para regenerar os PDFs com o Chrome instalado:
+Vídeo: [pasta no Google Drive](https://drive.google.com/drive/folders/1NKPFquae3wlAJYr0_skvVF9U-_lKDjJ1?usp=sharing).
 
-```powershell
-$chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-foreach ($f in "slides","relatorio") { & $chrome --headless=new --no-pdf-header-footer "--print-to-pdf=$PWD\entrega\$f.pdf" "$PWD\entrega\$f.html" }
-```
-
-O Chrome devolve o controle antes de terminar de gravar: confira a data dos PDFs alguns segundos depois.
-
-## Pendências para a entrega acadêmica
+## Pendências da entrega
 
 - Integrar o arquivo oficial `facom_stream.py` e gerar a impressão digital pelo procedimento real.
-- Preencher código do grupo, integrantes, matrículas e link do vídeo.
-- Confirmar a tolerância de ARI com o professor e analisar reprovações em `acceptance.csv` sem alterar o limite retrospectivamente.
-- Preencher nomes, matrículas, código do grupo e link do repositório nos campos amarelos de `entrega/slides.html` e `entrega/relatorio.html` e regenerar os PDFs (comando na seção “Slides e relatório”). Preparar-se para a arguição.
-- Gravar vídeo de 8 a 10 minutos, mínimo 720p, com os quatro integrantes aparecendo e falando, conforme o PDF; preencher os links e fazer as submissões em GitHub/Moodle.
-
-O PDF fixa inscrição em 12/11/2026 às 23:59 e entrega única em 30/11/2026 às 23:59. Ambos os prazos nominais antecedem a data desta conferência, 02/12/2026. O documento não informa prorrogação; o calendário vigente precisa ser confirmado com o professor. O grupo deve ter exatamente quatro alunos. Pesos declarados: slides 4,0; vídeo 2,0; implementação contra biblioteca 4,0.
-
-Consulte `results/<MODO>/logs/status.json` e `results/logs/notebook_validation.json` para distinguir o que foi executado do que está apenas implementado. A auditoria não marca arquivos oficiais ausentes como atendidos.
+- Preencher o código do grupo e a impressão digital oficial nesta identificação.
+- Confirmar a tolerância de ARI com o professor e analisar as reprovações sem alterar o limite retrospectivamente.
 
 ## Referências
 
